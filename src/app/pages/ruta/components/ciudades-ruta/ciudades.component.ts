@@ -29,6 +29,7 @@ interface DiaRuta {
   nuevaNotaTexto?: string; 
   abiertoAgregar?: boolean;
   tipoAgregar?: 'lugar' | 'gastronomia' | 'nota';
+  desplegado?: boolean;
 }
 
 @Component({

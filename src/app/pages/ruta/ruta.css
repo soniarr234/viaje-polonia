@@ -2013,12 +2013,16 @@
 /* =====================================================
    26. RUTA - LÍNEA DE TIEMPO Y ELEMENTOS AÑADIDOS
 ===================================================== */
+.ruta-dia-card:last-of-type {
+  margin-bottom: 95px;
+}
+
 .ruta-elementos {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px 16px 16px 34px; /* Espacio a la izquierda para la línea vertical */
+  gap: 8px;
+  padding: 16px 14px 16px 32px;
   background: rgba(2, 6, 23, 0.35);
 }
 
@@ -2026,34 +2030,34 @@
 .ruta-elementos::before {
   content: "";
   position: absolute;
-  left: 19px;
-  top: 24px;
-  bottom: 24px;
+  left: 17px;
+  top: 22px;
+  bottom: 22px;
   width: 2px;
   background: linear-gradient(
     to bottom,
-    #38bdf8,
-    rgba(56, 189, 248, 0.15)
+    rgba(56, 189, 248, 0.5),
+    rgba(148, 163, 184, 0.15)
   );
   border-radius: 2px;
+  z-index: 1;
 }
 
-/* --- PARADAS (LUGARES Y GASTRONOMÍA) --- */
+/* --- 1. VISITAS / LUGARES (Tarjeta protagonista) --- */
 .ruta-elemento {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 46px;
-  padding: 6px 10px 6px 12px;
-  border: 1px solid rgba(56, 189, 248, 0.12);
-  border-radius: 14px;
-  background: #1e293b;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  padding: 8px 10px 8px 12px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 13px;
+  background: #17253f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   transition: all 0.2s ease;
 }
 
-/* Nodo circular sobre la línea de tiempo (Azul para Lugar) */
 .ruta-elemento::before {
   content: "";
   position: absolute;
@@ -2062,151 +2066,122 @@
   height: 10px;
   border-radius: 50%;
   background: #38bdf8;
-  box-shadow: 0 0 0 3px #0f172a;
-}
-
-/* Nodo naranja/ámbar si es Gastronomía */
-.ruta-elemento.es-gastro {
-  border-color: rgba(245, 158, 11, 0.18);
-}
-.ruta-elemento.es-gastro::before {
-  background: #f59e0b;
+  box-shadow: 0 0 0 3px #0f172a, 0 0 8px rgba(56, 189, 248, 0.6);
+  z-index: 2;
 }
 
 .ruta-elemento:hover {
-  border-color: rgba(56, 189, 248, 0.35);
-  background: #24334a;
-  transform: translateY(-1px);
+  border-color: rgba(56, 189, 248, 0.4);
+  background: #1c2d4d;
 }
 
-/* --- NOTAS LIBRES EN LA RUTA --- */
+/* --- 2. COMIDA / RESTAURANTES (Borde izquierdo naranja y fondo cálido) --- */
+.ruta-elemento.es-gastro {
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-left: 4px solid #f59e0b;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, #221d1a 100%);
+}
+
+.ruta-elemento.es-gastro::before {
+  background: #f59e0b;
+  box-shadow: 0 0 0 3px #0f172a, 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+.ruta-elemento.es-gastro:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, #29231f 100%);
+}
+
+/* --- LIMPIEZA TOTAL DEL BOTÓN DEL NOMBRE --- */
+.ruta-elemento .div-drag .ruta-link {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 0 !important;
+  margin: 0 !important;
+  color: #f8fafc !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ruta-elemento .div-drag .ruta-link:hover {
+  color: #38bdf8 !important;
+}
+
+.ruta-elemento.es-gastro .div-drag .ruta-link {
+  color: #fef3c7 !important;
+}
+
+.ruta-elemento.es-gastro .div-drag .ruta-link:hover {
+  color: #fbbf24 !important;
+}
+
+/* --- 3. NOTAS LIBRES / COMENTARIOS (Texto limpio sin caja pesada) --- */
 .ruta-nota-card {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px 8px 12px;
-  border-radius: 12px;
-  background: rgba(56, 189, 248, 0.05);
-  border: 1px dashed rgba(56, 189, 248, 0.28);
-  transition: all 0.2s ease;
+  padding: 6px 8px 6px 6px;
+  margin: 2px 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  transition: background-color 0.2s ease;
 }
 
-/* Nodo hueco sobre la línea para las notas */
+.ruta-nota-card:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
 .ruta-nota-card::before {
   content: "";
   position: absolute;
-  left: -19px;
-  width: 8px;
-  height: 8px;
+  left: -18px;
+  top: 13px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #0f172a;
-  border: 2px solid #64748b;
+  background: #64748b;
+  z-index: 2;
 }
 
 .ruta-nota-texto {
   flex: 1;
-  color: #cbd5e1;
+  color: #94a3b8;
   font-size: 13px;
   font-style: italic;
   line-height: 1.45;
   cursor: pointer;
-  white-space: normal; /* Permite que las notas largas ocupen varias líneas */
+  white-space: normal;
 }
 
 .ruta-nota-texto:hover {
-  color: #ffffff;
+  color: #e2e8f0;
 }
 
-/* Input rápido para añadir o editar nota */
-.ruta-nota-input-row {
-  display: flex;
-  gap: 8px;
-}
-
-.input-nota-rapida,
-.input-editar-nota {
-  flex: 1;
-  box-sizing: border-box;
-  min-height: 40px;
-  padding: 8px 12px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: 10px;
-  background: rgba(15, 23, 42, 0.8);
-  color: #f8fafc;
-  font-family: inherit;
+/* Tirador de arrastre y botón eliminar más discretos */
+.tirador-arrastre {
+  color: rgba(148, 163, 184, 0.45);
   font-size: 13px;
-  outline: none;
 }
 
-.input-nota-rapida:focus,
-.input-editar-nota:focus {
-  border-color: #38bdf8;
-}
-
-.btn-guardar-nota-mini {
-  padding: 0 14px;
-  border: none;
-  border-radius: 10px;
-  background: #0ea5e9;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.btn-guardar-nota-mini:hover {
-  background: #38bdf8;
-}
-
-/* Ajustes del botón agregar abajo */
-.ruta-agregar-compacto {
-  padding: 12px 16px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: none;
-}
-
-/* Asegurar que los puntos queden por encima de la línea vertical */
-.ruta-elementos::before {
-  z-index: 1;
-}
-
-.ruta-elemento::before,
-.ruta-nota-card::before {
-  z-index: 2;
-}
-
-/* Limpiar cualquier fondo heredado en el botón del nombre */
-.ruta-elemento .ruta-link {
-  background: transparent !important;
-  color: #f1f5f9 !important;
-  font-size: 13.5px;
-  font-weight: 600;
-  padding: 6px 0;
-  box-shadow: none !important;
-}
-
-.ruta-elemento .ruta-link:hover {
-  color: #38bdf8 !important;
-}
-
-/* Limpiar el botón de quitar actividad */
 .ruta-elemento .btn-eliminar-actividad,
 .ruta-nota-card .btn-eliminar-actividad {
-  background: rgba(239, 68, 68, 0.08) !important;
-  color: #94a3b8 !important;
+  background: transparent !important;
+  color: rgba(148, 163, 184, 0.45) !important;
+  font-size: 12px;
+  padding: 4px 6px;
 }
 
 .ruta-elemento .btn-eliminar-actividad:hover,
 .ruta-nota-card .btn-eliminar-actividad:hover {
-  background: rgba(239, 68, 68, 0.18) !important;
   color: #f87171 !important;
 }
-
-
 
 /* =====================================================
    27. RUTA - DIA VACIO
@@ -2219,48 +2194,19 @@
   line-height: 1.5;
 }
 
-
 .ruta-dia-card + .ruta-dia-card {
   margin-top: 24px;
 }
 
-
 /* =====================================================
    28. EMPTY STATE
 ===================================================== */
-
 .empty-state {
   padding: 30px 15px;
-
   color: #94a3b8;
-
   font-size: 14px;
-
   text-align: center;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* =========================
    POP-UP CONFIRMACIÓN
@@ -2356,6 +2302,36 @@
     opacity: 1;
     transform: scale(1) translateY(0);
   }
+}
+
+/* =====================================================
+   ACORDEÓN DE DÍAS EN LA RUTA
+===================================================== */
+.flecha-acordeon {
+  display: inline-block;
+  font-size: 11px;
+  color: #38bdf8;
+  transition: transform 0.25s ease;
+  margin-right: 2px;
+}
+
+.flecha-acordeon.cerrada {
+  transform: rotate(-90deg);
+  color: #64748b;
+}
+
+.ruta-dia-card.plegado .ruta-dia-header {
+  border-bottom: none;
+  padding-bottom: 18px;
+}
+
+.badge-paradas-plegado {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8 !important;
+  font-size: 11px !important;
+  font-weight: 700;
 }
 
 

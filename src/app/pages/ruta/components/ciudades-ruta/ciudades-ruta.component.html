@@ -571,14 +571,20 @@
     }
   
     @for (dia of rutaDias; track dia.id) {
-      <div class="ruta-dia-card">
-        <div class="ruta-dia-header">
+      <div class="ruta-dia-card" [class.plegado]="!dia.desplegado">
+        <div class="ruta-dia-header" (click)="dia.desplegado = !dia.desplegado" style="cursor: pointer;">
           <div>
-            <h3>{{ dia.titulo }}</h3>
+            <h3>
+              <span class="flecha-acordeon" [class.cerrada]="!dia.desplegado">▼</span>
+              {{ dia.titulo }}
+            </h3>
             <span>{{ dia.ciudad }}</span>
             @if (dia.fecha) { <span>📅 {{ dia.fecha | date:'dd/MM/yyyy' }}</span> }
+            @if (!dia.desplegado) {
+              <span class="badge-paradas-plegado">{{ dia.elementos.length }} paradas</span>
+            }
           </div>
-          <div class="acciones-dia">
+          <div class="acciones-dia" (click)="$event.stopPropagation()">
             <button class="btn-editar" (click)="editarDiaRuta(dia, $event)">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1.5em" height="1.5em">
                 <path fill="currentColor" d="M3.548 20.938h16.9a.5.5 0 0 0 0-1h-16.9a.5.5 0 0 0 0 1M9.71 17.18a2.6 2.6 0 0 0 1.12-.65l9.54-9.54a1.75 1.75 0 0 0 0-2.47l-.94-.93a1.79 1.79 0 0 0-2.47 0l-9.54 9.53a2.5 2.5 0 0 0-.64 1.12L6.04 17a.74.74 0 0 0 .19.72a.77.77 0 0 0 .53.22Zm.41-1.36a1.47 1.47 0 0 1-.67.39l-.97.26l-1-1l.26-.97a1.5 1.5 0 0 1 .39-.67l.38-.37l1.99 1.99Zm1.09-1.08l-1.99-1.99l6.73-6.73l1.99 1.99Zm8.45-8.45L18.65 7.3l-1.99-1.99l1.01-1.02a.75.75 0 0 1 1.06 0l.93.94a.754.754 0 0 1 0 1.06" />
@@ -592,117 +598,119 @@
           </div>
         </div>
   
-        <!-- LÍNEA DE TIEMPO DEL ITINERARIO -->
-        <div class="ruta-elementos" cdkDropList (cdkDropListDropped)="reordenarElementosDia($event, dia)">
-          @for (elemento of dia.elementos; track elemento.id) {
-            
-            @if (elemento.tipo === 'nota') {
-              <!-- BLOQUE TIPO NOTA LIBRE -->
-              <div cdkDrag class="ruta-nota-card">
-                <div class="div-drag">
-                  <span class="tirador-arrastre" cdkDragHandle>☰</span>
-                  @if (notaEditandoId === elemento.id) {
+        @if (dia.desplegado) {
+          <!-- LÍNEA DE TIEMPO DEL ITINERARIO -->
+          <div class="ruta-elementos" cdkDropList (cdkDropListDropped)="reordenarElementosDia($event, dia)">
+            @for (elemento of dia.elementos; track elemento.id) {
+              
+              @if (elemento.tipo === 'nota') {
+                <!-- BLOQUE TIPO NOTA LIBRE -->
+                <div cdkDrag class="ruta-nota-card">
+                  <div class="div-drag">
+                    <span class="tirador-arrastre" cdkDragHandle>☰</span>
+                    @if (notaEditandoId === elemento.id) {
+                      <input 
+                        type="text" 
+                        class="input-editar-nota"
+                        [(ngModel)]="textoNotaEditando"
+                        (keyup.enter)="guardarEdicionNota(elemento)"
+                        (blur)="guardarEdicionNota(elemento)"
+                        autofocus>
+                    } @else {
+                      <div class="ruta-nota-texto" (click)="iniciarEdicionNota(elemento, $event)" title="Toca para editar nota">
+                        {{ elemento.nota }}
+                      </div>
+                    }
+                  </div>
+                  <button class="btn-eliminar-actividad" (click)="pedirConfirmacionQuitarActividad(dia, elemento, $event)">✖</button>
+                </div>
+              } @else {
+                <!-- BLOQUE TIPO LUGAR O GASTRONOMÍA -->
+                <div cdkDrag class="ruta-elemento" [class.es-gastro]="elemento.tipo === 'gastronomia'">
+                  <div class="div-drag">
+                    <span class="tirador-arrastre" cdkDragHandle>☰</span>
+                    <button class="ruta-link" (click)="abrirModalDetalleRuta(elemento)">
+                      {{ elemento.tipo === 'lugar' ? '' : '🍴' }} {{ elemento.referencia }}
+                    </button>
+                  </div>
+                  <button class="btn-eliminar-actividad" (click)="pedirConfirmacionQuitarActividad(dia, elemento, $event)">✖</button>
+                </div>
+              }
+    
+            }
+            @if (dia.elementos.length === 0) {
+              <div class="ruta-vacia">Todavía no has añadido paradas ni notas a este día.</div>
+            }
+          </div>
+    
+          <!-- BOTÓN Y PANEL COMPACTO ABAJO DEL DÍA -->
+          <div class="ruta-agregar-compacto">
+            @if (!dia.abiertoAgregar) {
+              <button type="button" class="btn-toggle-agregar" (click)="dia.abiertoAgregar = true; dia.tipoAgregar = dia.tipoAgregar || 'lugar'">
+                + Añadir parada o nota al día
+              </button>
+            } @else {
+              <div class="panel-agregar-mini">
+                <div class="panel-agregar-top">
+                  <div class="pills-tipo">
+                    <button 
+                      type="button" 
+                      [class.active]="(dia.tipoAgregar || 'lugar') === 'lugar'"
+                      (click)="dia.tipoAgregar = 'lugar'">
+                      🏛️ Lugar
+                    </button>
+                    <button 
+                      type="button" 
+                      [class.active]="dia.tipoAgregar === 'gastronomia'"
+                      (click)="dia.tipoAgregar = 'gastronomia'">
+                      🍴 Comida
+                    </button>
+                    <button 
+                      type="button" 
+                      [class.active]="dia.tipoAgregar === 'nota'"
+                      (click)="dia.tipoAgregar = 'nota'">
+                      📝 Nota
+                    </button>
+                  </div>
+                  <button type="button" class="btn-cerrar-panel" (click)="dia.abiertoAgregar = false">✕</button>
+                </div>
+          
+                @if ((dia.tipoAgregar || 'lugar') === 'lugar') {
+                  <select [(ngModel)]="dia.lugarSeleccionado" (ngModelChange)="agregarLugarADia(dia)">
+                    <option value="" disabled>Selecciona un monumento...</option>
+                    @for (lug of obtenerCiudadPorId(dia.ciudadId)?.lugares; track lug.id) {
+                      <option [value]="lug.nombre">{{ lug.nombre }}</option>
+                    }
+                  </select>
+                } @else if (dia.tipoAgregar === 'gastronomia') {
+                  <select [(ngModel)]="dia.gastronomiaSeleccionada" (ngModelChange)="agregarGastronomiaADia(dia)">
+                    <option value="" disabled selected>Selecciona un plato o local...</option>
+                    <optgroup label="Restaurantes">
+                      @for (gastro of obtenerCiudadPorId(dia.ciudadId)?.gastronomia; track gastro.id) {
+                        <option [value]="gastro.id">{{ gastro.nombre }}</option>
+                      }
+                    </optgroup>
+                    <optgroup label="Comida típica">
+                      @for (comida of comidasTipicasGlobales; track comida.id) {
+                        <option [value]="comida.id">{{ comida.nombre }}</option>
+                      }
+                    </optgroup>
+                  </select>
+                } @else {
+                  <div class="ruta-nota-input-row">
                     <input 
                       type="text" 
-                      class="input-editar-nota"
-                      [(ngModel)]="textoNotaEditando"
-                      (keyup.enter)="guardarEdicionNota(elemento)"
-                      (blur)="guardarEdicionNota(elemento)"
-                      autofocus>
-                  } @else {
-                    <div class="ruta-nota-texto" (click)="iniciarEdicionNota(elemento, $event)" title="Toca para editar nota">
-                      💬 {{ elemento.nota }}
-                    </div>
-                  }
-                </div>
-                <button class="btn-eliminar-actividad" (click)="pedirConfirmacionQuitarActividad(dia, elemento, $event)">✖</button>
-              </div>
-            } @else {
-              <!-- BLOQUE TIPO LUGAR O GASTRONOMÍA -->
-              <div cdkDrag class="ruta-elemento" [class.es-gastro]="elemento.tipo === 'gastronomia'">
-                <div class="div-drag">
-                  <span class="tirador-arrastre" cdkDragHandle>☰</span>
-                  <button class="ruta-link" (click)="abrirModalDetalleRuta(elemento)">
-                    {{ elemento.tipo === 'lugar' ? '🏛️' : '🍴' }} {{ elemento.referencia }}
-                  </button>
-                </div>
-                <button class="btn-eliminar-actividad" (click)="pedirConfirmacionQuitarActividad(dia, elemento, $event)">✖</button>
+                      class="input-nota-rapida"
+                      [(ngModel)]="dia.nuevaNotaTexto"
+                      (keyup.enter)="agregarNotaADia(dia)"
+                      placeholder="Ej. Levantarnos sobre las 9:00 o comer por aquí...">
+                    <button type="button" class="btn-guardar-nota-mini" (click)="agregarNotaADia(dia)">Añadir</button>
+                  </div>
+                }              
               </div>
             }
-  
-          }
-          @if (dia.elementos.length === 0) {
-            <div class="ruta-vacia">Todavía no has añadido paradas ni notas a este día.</div>
-          }
-        </div>
-  
-        <!-- BOTÓN Y PANEL COMPACTO ABAJO DEL DÍA -->
-        <div class="ruta-agregar-compacto">
-          @if (!dia.abiertoAgregar) {
-            <button type="button" class="btn-toggle-agregar" (click)="dia.abiertoAgregar = true; dia.tipoAgregar = dia.tipoAgregar || 'lugar'">
-              + Añadir parada o nota al día
-            </button>
-          } @else {
-            <div class="panel-agregar-mini">
-              <div class="panel-agregar-top">
-                <div class="pills-tipo">
-                  <button 
-                    type="button" 
-                    [class.active]="(dia.tipoAgregar || 'lugar') === 'lugar'"
-                    (click)="dia.tipoAgregar = 'lugar'">
-                    🏛️ Lugar
-                  </button>
-                  <button 
-                    type="button" 
-                    [class.active]="dia.tipoAgregar === 'gastronomia'"
-                    (click)="dia.tipoAgregar = 'gastronomia'">
-                    🍴 Comida
-                  </button>
-                  <button 
-                    type="button" 
-                    [class.active]="dia.tipoAgregar === 'nota'"
-                    (click)="dia.tipoAgregar = 'nota'">
-                    📝 Nota
-                  </button>
-                </div>
-                <button type="button" class="btn-cerrar-panel" (click)="dia.abiertoAgregar = false">✕</button>
-              </div>
-        
-              @if ((dia.tipoAgregar || 'lugar') === 'lugar') {
-                <select [(ngModel)]="dia.lugarSeleccionado" (ngModelChange)="agregarLugarADia(dia)">
-                  <option value="" disabled>Selecciona un monumento...</option>
-                  @for (lug of obtenerCiudadPorId(dia.ciudadId)?.lugares; track lug.id) {
-                    <option [value]="lug.nombre">{{ lug.nombre }}</option>
-                  }
-                </select>
-              } @else if (dia.tipoAgregar === 'gastronomia') {
-                <select [(ngModel)]="dia.gastronomiaSeleccionada" (ngModelChange)="agregarGastronomiaADia(dia)">
-                  <option value="" disabled selected>Selecciona un plato o local...</option>
-                  <optgroup label="Restaurantes">
-                    @for (gastro of obtenerCiudadPorId(dia.ciudadId)?.gastronomia; track gastro.id) {
-                      <option [value]="gastro.id">{{ gastro.nombre }}</option>
-                    }
-                  </optgroup>
-                  <optgroup label="Comida típica">
-                    @for (comida of comidasTipicasGlobales; track comida.id) {
-                      <option [value]="comida.id">{{ comida.nombre }}</option>
-                    }
-                  </optgroup>
-                </select>
-              } @else {
-                <div class="ruta-nota-input-row">
-                  <input 
-                    type="text" 
-                    class="input-nota-rapida"
-                    [(ngModel)]="dia.nuevaNotaTexto"
-                    (keyup.enter)="agregarNotaADia(dia)"
-                    placeholder="Ej. Levantarnos sobre las 9:00 o comer por aquí...">
-                  <button type="button" class="btn-guardar-nota-mini" (click)="agregarNotaADia(dia)">Añadir</button>
-                </div>
-              }              
-            </div>
-          }
-        </div>
+          </div>
+        }
       </div>
     }
   }  
