@@ -582,10 +582,7 @@
               {{ dia.titulo }}
             </h3>
             <span>{{ dia.ciudad }}</span>
-            @if (dia.fecha) { <span>📅 {{ dia.fecha | date:'dd/MM/yyyy' }}</span> }
-            @if (!dia.desplegado) {
-              <span class="badge-paradas-plegado">{{ dia.elementos.length }} paradas</span>
-            }
+            @if (dia.fecha) { <span>{{ dia.fecha | date:'dd/MM/yyyy' }}</span> }
           </div>
           <div class="acciones-dia" (click)="$event.stopPropagation()">
             <button class="btn-editar" (click)="editarDiaRuta(dia, $event)">
