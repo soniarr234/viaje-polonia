@@ -2164,6 +2164,58 @@
   color: #e2e8f0;
 }
 
+/* Fila de input + botón Añadir nota */
+.ruta-nota-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.input-nota-rapida {
+  flex: 1;
+  min-width: 0; /* Evita que el input empuje al botón fuera de la caja */
+  box-sizing: border-box;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.input-nota-rapida:focus {
+  border-color: #38bdf8;
+}
+
+.btn-guardar-nota-mini {
+  flex-shrink: 0 !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+  color: #ffffff !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.22) !important;
+}
+
+.btn-guardar-nota-mini:hover {
+  filter: brightness(1.08);
+}
+
+
 /* Tirador de arrastre y botón eliminar más discretos */
 .tirador-arrastre {
   color: rgba(148, 163, 184, 0.45);
@@ -2182,6 +2234,65 @@
 .ruta-nota-card .btn-eliminar-actividad:hover {
   color: #f87171 !important;
 }
+
+/* =====================================================
+   BANNER DE MAPA CLICKABLE POR DÍA
+===================================================== */
+.ruta-mapa-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+  background: #0b1324;
+}
+
+.ruta-mapa-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ruta-mapa-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.ruta-mapa-link:hover .ruta-mapa-img {
+  transform: scale(1.02);
+  filter: brightness(1.06);
+}
+
+.ruta-mapa-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ruta-mapa-solo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 14px;
+  color: #38bdf8;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 
 /* =====================================================
    27. RUTA - DIA VACIO

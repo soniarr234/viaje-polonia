@@ -562,6 +562,9 @@
             </div>
           }
         </div>
+
+        <input type="text" [(ngModel)]="nuevoDia.mapa_imagen" placeholder="URL de la imagen del mapa">
+        <input type="text" [(ngModel)]="nuevoDia.mapa_maps" placeholder="Enlace de Google Maps de la ruta">
   
         <div class="form-actions">
           <button class="btn-cancelar-form" (click)="reiniciarDia(); mostrarFormularioDia = false;">Cancelar</button>
@@ -599,6 +602,25 @@
         </div>
   
         @if (dia.desplegado) {
+          @if (dia.mapa_imagen) {
+            <div class="ruta-mapa-banner">
+              @if (dia.mapa_maps) {
+                <a [href]="dia.mapa_maps" target="_blank" rel="noopener" class="ruta-mapa-link" title="Abrir recorrido en Google Maps">
+                  <img [src]="dia.mapa_imagen" [alt]="'Mapa ' + dia.titulo" class="ruta-mapa-img">
+                  <span class="ruta-mapa-badge">Abrir recorrido en Maps ↗</span>
+                </a>
+              } @else {
+                <img [src]="dia.mapa_imagen" [alt]="'Mapa ' + dia.titulo" class="ruta-mapa-img">
+              }
+            </div>
+          } @else if (dia.mapa_maps) {
+            <div class="ruta-mapa-banner">
+              <a [href]="dia.mapa_maps" target="_blank" rel="noopener" class="ruta-mapa-solo-btn">
+                Abrir recorrido en Google Maps ↗
+              </a>
+            </div>
+          }
+          
           <!-- LÍNEA DE TIEMPO DEL ITINERARIO -->
           <div class="ruta-elementos" cdkDropList (cdkDropListDropped)="reordenarElementosDia($event, dia)">
             @for (elemento of dia.elementos; track elemento.id) {

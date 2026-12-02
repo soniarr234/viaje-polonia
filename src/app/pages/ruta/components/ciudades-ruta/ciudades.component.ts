@@ -23,6 +23,8 @@ interface DiaRuta {
   ciudadId: number | null;
   ciudad: string;
   fecha?: string;
+  mapa_imagen?: string;
+  mapa_maps?: string; 
   elementos: RutaElemento[];
   lugarSeleccionado?: string;
   gastronomiaSeleccionada?: string;
@@ -111,9 +113,15 @@ export class CiudadesRutaComponent implements OnInit {
     diaRutaParaBorrar: DiaRuta | null = null;
 
     nuevoDia: DiaRuta = {
-        id: null, titulo: '', ciudadId: null, ciudad: '', fecha: '', elementos: [],
-        lugarSeleccionado: '', gastronomiaSeleccionada: ''
-    };
+        id: null,
+        titulo: '',
+        ciudadId: null,
+        ciudad: '',
+        fecha: '',
+        mapa_imagen: '',
+        mapa_maps: '',
+        elementos: []
+      };
 
     // QUITAR ACTIVIDADES
     mostrarConfirmarQuitarActividadDia = false;
@@ -225,6 +233,8 @@ export class CiudadesRutaComponent implements OnInit {
                 ciudadId: diaDb.ciudad_id, 
                 ciudad: ciudad?.nombre || '', 
                 fecha: diaDb.fecha || '', 
+                mapa_imagen: diaDb.mapa_imagen || '',
+                mapa_maps: diaDb.mapa_maps || '',
                 elementos: elementosDia, 
                 lugarSeleccionado: '', 
                 gastronomiaSeleccionada: '',
@@ -757,7 +767,12 @@ export class CiudadesRutaComponent implements OnInit {
         if (dia.id == null) return;
         this.editandoDiaRuta = true;
         this.idDiaRutaEditando = dia.id;
-        this.nuevoDia = { ...dia, elementos: [...dia.elementos] };
+        this.nuevoDia = { 
+            ...dia, 
+            mapa_imagen: dia.mapa_imagen || '',
+            mapa_maps: dia.mapa_maps || '',
+            elementos: [...dia.elementos] 
+        };
         this.mostrarFormularioDia = true;
         this.cdr.detectChanges();
     }
@@ -952,11 +967,13 @@ export class CiudadesRutaComponent implements OnInit {
         const ciudad = this.ciudades.find(c => c.id === this.nuevoDia.ciudadId) || this.ciudades.find(c => c.nombre === this.nuevoDia.ciudad);
         if (ciudad?.id == null) return;
 
-        const payload = { 
-            titulo: this.nuevoDia.titulo.trim(), 
-            fecha: this.nuevoDia.fecha || null, 
-            ciudad_id: ciudad.id 
-        };
+        const payload = {
+            titulo: this.nuevoDia.titulo,
+            fecha: this.nuevoDia.fecha || null,
+            ciudad_id: ciudad.id,
+            mapa_imagen: this.nuevoDia.mapa_imagen?.trim() || null,
+            mapa_maps: this.nuevoDia.mapa_maps?.trim() || null
+          };
 
         try {
             if (this.editandoDiaRuta && this.idDiaRutaEditando != null) {
