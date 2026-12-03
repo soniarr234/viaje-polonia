@@ -628,16 +628,18 @@
                   <div class="div-drag">
                     <span class="tirador-arrastre" cdkDragHandle>☰</span>
                     @if (notaEditandoId === elemento.id) {
-                      <input 
-                        type="text" 
+                      <textarea 
                         class="input-editar-nota"
+                        rows="3"
                         [(ngModel)]="textoNotaEditando"
-                        (keyup.enter)="guardarEdicionNota(elemento)"
                         (blur)="guardarEdicionNota(elemento)"
-                        autofocus>
+                        autofocus></textarea>
                     } @else {
-                      <div class="ruta-nota-texto" (click)="iniciarEdicionNota(elemento, $event)" title="Toca para editar nota">
-                        {{ elemento.nota }}
+                      <div 
+                        class="ruta-nota-texto descripcion-enriquecida" 
+                        (click)="iniciarEdicionNota(elemento, $event)" 
+                        title="Toca para editar nota"
+                        [innerHTML]="formatearTexto(elemento.nota || '')">
                       </div>
                     }
                   </div>
@@ -717,14 +719,13 @@
                   </select>
                 } @else {
                   <div class="ruta-nota-input-row">
-                    <input 
-                      type="text" 
+                    <textarea 
                       class="input-nota-rapida"
+                      rows="2"
                       [(ngModel)]="dia.nuevaNotaTexto"
-                      (keyup.enter)="agregarNotaADia(dia)"
-                      placeholder="Ej. Levantarnos sobre las 9:00 o comer por aquí...">
+                      placeholder="Escribe una nota (usa *Subtítulo:* y *negrita*)..."></textarea>
                     <button type="button" class="btn-guardar-nota-mini" (click)="agregarNotaADia(dia)">Añadir</button>
-                  </div>
+                  </div>                  
                 }              
               </div>
             }

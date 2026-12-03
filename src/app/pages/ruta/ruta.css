@@ -2150,19 +2150,69 @@
   z-index: 2;
 }
 
-.ruta-nota-texto {
+/* =====================================================
+   NOTAS ENRIQUECIDAS EN LA RUTA
+===================================================== */
+
+/* Alinear el tirador ☰ arriba en notas largas de varias líneas */
+.ruta-nota-card .div-drag {
+  align-items: flex-start;
   flex: 1;
-  color: #94a3b8;
-  font-size: 13px;
-  font-style: italic;
-  line-height: 1.45;
-  cursor: pointer;
-  white-space: normal;
+  min-width: 0;
 }
 
-.ruta-nota-texto:hover {
-  color: #e2e8f0;
+.ruta-nota-card .tirador-arrastre {
+  margin-top: 3px;
 }
+
+/* Texto de nota con formato enriquecido (sin cursiva) */
+.ruta-nota-texto {
+  flex: 1;
+  color: #b2bac3;
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.5;
+  cursor: pointer;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.ruta-nota-texto strong,
+.ruta-nota-texto b {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.ruta-nota-texto span,
+.ruta-nota-texto h4,
+.ruta-nota-texto .subtitulo-enriquecido {
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+}
+
+/* Ajuste para los textarea de añadir y editar notas */
+textarea.input-nota-rapida,
+textarea.input-editar-nota {
+  flex: 1;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+  outline: none;
+}
+
+textarea.input-nota-rapida:focus,
+textarea.input-editar-nota:focus {
+  border-color: #38bdf8;
+}
+
 
 /* Fila de input + botón Añadir nota */
 .ruta-nota-input-row {
